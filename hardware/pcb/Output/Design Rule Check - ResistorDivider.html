@@ -1,0 +1,428 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : sans-serif;
+			color : white;
+			background-color : #21489e;
+			padding: 0.3em;
+		}
+		body {
+			font-family : verdana;
+		}
+		td, th {
+			padding: 0.5em;
+			text-align : center;
+			width : 18%;
+		}
+		th {
+			background-color : #A6CAF0;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+		}
+		
+		.DRC_summary_header {							
+			padding-bottom : 0.1em;
+			border : 0px solid black;							
+			width: 100%;
+                        align: right;
+                        
+		}
+
+		.DRC_summary_header_col1, 
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3
+		{
+			color : black;
+			font-size:150%;
+                        padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2: 0em;
+			border : 0px solid black;
+			width : auto;
+			vertical-align: top;
+			font-weight: bold;				
+		}
+		
+		.DRC_summary_header_col1 	
+		{		                       
+			text-align: right;
+                        width: auto;	
+		}
+
+		.DRC_summary_header_col2 	
+		{		
+			text-align: center;	
+		}
+
+		.DRC_summary_header_col3 	
+		{		
+			text-align: left;	
+		}
+
+
+		
+		.header_holder
+		{
+		Width = 100%;
+		border = 0px solid green;
+		padding = 0;
+		}
+		
+		
+		
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+                {
+			left:0;
+			top:0;
+			padding-top : 0.1em;			
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top
+
+		}
+		.front_matter {	
+			
+			margin-top: 5px;
+ 			margin-left: 0px;					 			
+ 			horizontal-align: left;
+		}
+				
+		
+		.front_matter_column1 {
+			width : 10em;	
+			text-align  : right;
+			padding-right:0.1em;
+			
+		}
+		
+		.front_matter_column2 {
+                        width: 0.1em;
+			align: center;
+			text-align : center;
+			margin-right  : 0.1em;	
+			margin-left   : 0.1em;
+		}
+		.front_matter_column3 {
+			width         : auto;  
+			text-align    : left;	
+			margin-right  : 0.5em;				
+		}
+		
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : right;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #EEEEE0 
+		}
+		tr.onmouseout_even { 
+			background-color : #F3F3E3   
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : lightYellow
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #008000 
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD13\Templates\AD-rgb_logo_223x64.gif
+		"><a href="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports" class="customize"><acronym title="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports">customize</acronym></a><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td Style="width:70%">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">04/01/2018</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">04:33:04 ».Ÿ</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename</td>
+<td class="front_matter_column2">:</td>
+<td class="front_matter_column3"><a href="file:///B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc" class="file"><acronym title="B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc">B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td Style="Width:30%">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings</td>
+<td class="DRC_summary_header_col2">:</td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations</td>
+<td class="DRC_summary_header_col2">:</td>
+<td class="DRC_summary_header_col3" style="color : red">22</td></tr>
+</table>
+</td>
+</table>
+<hr><a name="ID5XITNYXWICF0IH03QXJDQTJEROPVN0U3WQPOHBWM4AQEUS0U0RO"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDW0S2GFJK3QRSFLT5RDVWGLHSBEXK01OO3OH20ZPMQG1WCPDI0A3L">Room ResistorDivider (Bounding Region = (52.1mm, 77.216mm, 139.5mm, 106.045mm) (InComponentClass('ResistorDivider'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBZBPK5PY2Q4KDPMPLJSJE4CZMDBL0U3CVN3GYFYRLC3QSTOJCBL">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTVCIZ3GLGH4VNIBZ2KBEKL5BAEKUDO42JP4BOYC4RQ242UHD0XO">Clearance Constraint (Gap=0.7mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDYW1TXRFUOIQUDDSC5I3EOEVJNG302YMKMQLOB4J44RLAP5A2NG3B">Width Constraint (Min=1.27mm) (Max=2.032mm) (Preferred=1.778mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHQXQA33UX1V3IMKR2HPU4BEW2HWG53XZ0UBOKEGYG0INBOT3FVCI">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5UUKUEJOZO1RN2XQJXKEEY2UOBS2FSBXA4QM2HGTHDSOIKY2VVDM">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDO0OXUY4N01D3OL3R2SNLS2NJ3LX0KZR410NL1K0Y4UFW0E3R4ZN">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">18</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQ5OVLC0HOAHNBBMFEXXHBVSGGPGLZQQY4TCFEB2U1OT2QDTGJBB">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUANG2IHRVWUHPSZEDQRV0B4AWNI2VVXMKXFIAIIRYXZHCXU0TTPD">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5FAGML42A5P0MXG5SJCLUZQVXHNJA1HZ0PPOEWIXOPHMOVW0510O">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2COGSPZBNQ2ZCAG1QP2MEQJCFE1RZCZ0WGKSAI4VVPPXUC4J3BF">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDLIA2EE1DSS5QKOJZ2HPUYUEDTBQQSYOJE1WJZJBY2B0N2AH0540H">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDDVAWBZLCR30CMRLP45VV0W30FKV0GZFUF3DQKVDPW1GPQWOP5CUL">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">22</td>
+</tr>
+</table><br><hr><a name="IDO0OXUY4N01D3OL3R2SNLS2NJ3LX0KZR410NL1K0Y4UFW0E3R4ZN"><table>
+<tr>
+<th style="text-align : left" colspan="2" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4429.24mil|Location2.X=4493.24mil|Location1.Y=3378.354mil|Location2.Y=3442.354mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4429.24mil|Location2.X=4493.24mil|Location1.Y=3378.354mil|Location2.Y=3442.354mil|Absolute=True">Pad TP3-1(113.315mm,86.623mm)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4424.74mil|Location2.X=4497.74mil|Location1.Y=3373.854mil|Location2.Y=3446.854mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4424.74mil|Location2.X=4497.74mil|Location1.Y=3373.854mil|Location2.Y=3446.854mil|Absolute=True">Arc (113.315mm,86.623mm)  Top Overlay</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2882.035mil|Location2.X=2946.035mil|Location1.Y=3798mil|Location2.Y=3862mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2882.035mil|Location2.X=2946.035mil|Location1.Y=3798mil|Location2.Y=3862mil|Absolute=True">Pad TP1-1(74.016mm,97.282mm)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2877.535mil|Location2.X=2950.535mil|Location1.Y=3793.5mil|Location2.Y=3866.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2877.535mil|Location2.X=2950.535mil|Location1.Y=3793.5mil|Location2.Y=3866.5mil|Absolute=True">Arc (74.016mm,97.282mm)  Top Overlay</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3616.681mil|Location2.X=3680.681mil|Location1.Y=3208mil|Location2.Y=3272mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3616.681mil|Location2.X=3680.681mil|Location1.Y=3208mil|Location2.Y=3272mil|Absolute=True">Pad TP4-1(92.676mm,82.296mm)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3612.181mil|Location2.X=3685.181mil|Location1.Y=3203.5mil|Location2.Y=3276.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3612.181mil|Location2.X=3685.181mil|Location1.Y=3203.5mil|Location2.Y=3276.5mil|Absolute=True">Arc (92.676mm,82.296mm)  Top Overlay</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4429.24mil|Location2.X=4493.24mil|Location1.Y=3208mil|Location2.Y=3272mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4429.24mil|Location2.X=4493.24mil|Location1.Y=3208mil|Location2.Y=3272mil|Absolute=True">Pad TP6-1(113.315mm,82.296mm)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4424.74mil|Location2.X=4497.74mil|Location1.Y=3203.5mil|Location2.Y=3276.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4424.74mil|Location2.X=4497.74mil|Location1.Y=3203.5mil|Location2.Y=3276.5mil|Absolute=True">Arc (113.315mm,82.296mm)  Top Overlay</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2882.035mil|Location2.X=2946.035mil|Location1.Y=3628mil|Location2.Y=3692mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2882.035mil|Location2.X=2946.035mil|Location1.Y=3628mil|Location2.Y=3692mil|Absolute=True">Pad TP5-1(74.016mm,92.964mm)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2877.535mil|Location2.X=2950.535mil|Location1.Y=3623.5mil|Location2.Y=3696.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2877.535mil|Location2.X=2950.535mil|Location1.Y=3623.5mil|Location2.Y=3696.5mil|Absolute=True">Arc (74.016mm,92.964mm)  Top Overlay</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3616.681mil|Location2.X=3680.681mil|Location1.Y=3378.354mil|Location2.Y=3442.354mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3616.681mil|Location2.X=3680.681mil|Location1.Y=3378.354mil|Location2.Y=3442.354mil|Absolute=True">Pad TP2-1(92.676mm,86.623mm)  Multi-Layer</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3612.181mil|Location2.X=3685.181mil|Location1.Y=3373.854mil|Location2.Y=3446.854mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3612.181mil|Location2.X=3685.181mil|Location1.Y=3373.854mil|Location2.Y=3446.854mil|Absolute=True">Arc (92.676mm,86.623mm)  Top Overlay</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5338.681mil|Location2.X=5348.681mil|Location1.Y=3190mil|Location2.Y=3490mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5338.681mil|Location2.X=5348.681mil|Location1.Y=3190mil|Location2.Y=3490mil|Absolute=True">Track (135.729mm,81.153mm)(135.729mm,88.519mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3196.63mil|Location2.Y=3283.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3196.63mil|Location2.Y=3283.37mil|Absolute=True">Pad P2-1(136.999mm,82.296mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5338.681mil|Location2.X=5448.681mil|Location1.Y=3190mil|Location2.Y=3200mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5338.681mil|Location2.X=5448.681mil|Location1.Y=3190mil|Location2.Y=3200mil|Absolute=True">Track (135.729mm,81.153mm)(138.269mm,81.153mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3196.63mil|Location2.Y=3283.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3196.63mil|Location2.Y=3283.37mil|Absolute=True">Pad P2-1(136.999mm,82.296mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5438.681mil|Location2.X=5448.681mil|Location1.Y=3190mil|Location2.Y=3490mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5438.681mil|Location2.X=5448.681mil|Location1.Y=3190mil|Location2.Y=3490mil|Absolute=True">Track (138.269mm,81.153mm)(138.269mm,88.519mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3196.63mil|Location2.Y=3283.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3196.63mil|Location2.Y=3283.37mil|Absolute=True">Pad P2-1(136.999mm,82.296mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5338.681mil|Location2.X=5348.681mil|Location1.Y=3190mil|Location2.Y=3490mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5338.681mil|Location2.X=5348.681mil|Location1.Y=3190mil|Location2.Y=3490mil|Absolute=True">Track (135.729mm,81.153mm)(135.729mm,88.519mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3396.63mil|Location2.Y=3483.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3396.63mil|Location2.Y=3483.37mil|Absolute=True">Pad P2-3(136.999mm,87.376mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5338.681mil|Location2.X=5448.681mil|Location1.Y=3480mil|Location2.Y=3490mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5338.681mil|Location2.X=5448.681mil|Location1.Y=3480mil|Location2.Y=3490mil|Absolute=True">Track (135.729mm,88.519mm)(138.269mm,88.519mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3396.63mil|Location2.Y=3483.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3396.63mil|Location2.Y=3483.37mil|Absolute=True">Pad P2-3(136.999mm,87.376mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5438.681mil|Location2.X=5448.681mil|Location1.Y=3190mil|Location2.Y=3490mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5438.681mil|Location2.X=5448.681mil|Location1.Y=3190mil|Location2.Y=3490mil|Absolute=True">Track (138.269mm,81.153mm)(138.269mm,88.519mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3396.63mil|Location2.Y=3483.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5350.311mil|Location2.X=5437.051mil|Location1.Y=3396.63mil|Location2.Y=3483.37mil|Absolute=True">Pad P2-3(136.999mm,87.376mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2653.681mil|Location2.X=2663.681mil|Location1.Y=3070mil|Location2.Y=3180mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2653.681mil|Location2.X=2663.681mil|Location1.Y=3070mil|Location2.Y=3180mil|Absolute=True">Track (67.53mm,78.105mm)(67.53mm,80.645mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2570.311mil|Location2.X=2657.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2570.311mil|Location2.X=2657.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True">Pad P1-1(66.387mm,79.375mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2663.681mil|Location1.Y=3070mil|Location2.Y=3080mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2663.681mil|Location1.Y=3070mil|Location2.Y=3080mil|Absolute=True">Track (60.164mm,78.105mm)(67.53mm,78.105mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2570.311mil|Location2.X=2657.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2570.311mil|Location2.X=2657.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True">Pad P1-1(66.387mm,79.375mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2663.681mil|Location1.Y=3170mil|Location2.Y=3180mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2663.681mil|Location1.Y=3170mil|Location2.Y=3180mil|Absolute=True">Track (60.164mm,80.645mm)(67.53mm,80.645mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2570.311mil|Location2.X=2657.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2570.311mil|Location2.X=2657.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True">Pad P1-1(66.387mm,79.375mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2373.681mil|Location1.Y=3070mil|Location2.Y=3180mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2373.681mil|Location1.Y=3070mil|Location2.Y=3180mil|Absolute=True">Track (60.164mm,78.105mm)(60.164mm,80.645mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2370.311mil|Location2.X=2457.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2370.311mil|Location2.X=2457.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True">Pad P1-3(61.307mm,79.375mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2663.681mil|Location1.Y=3070mil|Location2.Y=3080mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2663.681mil|Location1.Y=3070mil|Location2.Y=3080mil|Absolute=True">Track (60.164mm,78.105mm)(67.53mm,78.105mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2370.311mil|Location2.X=2457.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2370.311mil|Location2.X=2457.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True">Pad P1-3(61.307mm,79.375mm)  Multi-Layer</acronym></a></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td style="width:50%; text-align:left" class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2663.681mil|Location1.Y=3170mil|Location2.Y=3180mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2363.681mil|Location2.X=2663.681mil|Location1.Y=3170mil|Location2.Y=3180mil|Absolute=True">Track (60.164mm,80.645mm)(67.53mm,80.645mm)  Top Overlay</acronym></a></td>
+<td style="width:50%; text-align:left" class="column2"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2370.311mil|Location2.X=2457.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2370.311mil|Location2.X=2457.051mil|Location1.Y=3081.63mil|Location2.Y=3168.37mil|Absolute=True">Pad P1-3(61.307mm,79.375mm)  Multi-Layer</acronym></a></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br><a name="ID5FAGML42A5P0MXG5SJCLUZQVXHNJA1HZ0PPOEWIXOPHMOVW0510O"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5314.001mil|Location2.X=5440.251mil|Location1.Y=4011.875mil|Location2.Y=4138.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5314.001mil|Location2.X=5440.251mil|Location1.Y=4011.875mil|Location2.Y=4138.125mil|Absolute=True">Hole Size Constraint (3.175mm &gt; 2.54mm) : Pad Designator10-1(136.579mm,103.505mm)  Multi-Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2756.375mil|Location2.X=2882.625mil|Location1.Y=3086.875mil|Location2.Y=3213.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2756.375mil|Location2.X=2882.625mil|Location1.Y=3086.875mil|Location2.Y=3213.125mil|Absolute=True">Hole Size Constraint (3.175mm &gt; 2.54mm) : Pad Designator9-1(71.615mm,80.01mm)  Multi-Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5053.096mil|Location2.X=5179.346mil|Location1.Y=3086.875mil|Location2.Y=3213.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5053.096mil|Location2.X=5179.346mil|Location1.Y=3086.875mil|Location2.Y=3213.125mil|Absolute=True">Hole Size Constraint (3.175mm &gt; 2.54mm) : Pad Designator8-1(129.952mm,80.01mm)  Multi-Layer</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=B:\Desktop\%D8%AD%D9%81%D8%A7%D8%B8%D8%AA %DA%A9%D8%A7%D8%AA%D8%AF%DB%8C\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2111.375mil|Location2.X=2237.625mil|Location1.Y=4011.875mil|Location2.Y=4138.125mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=B:\Desktop\Õ›«Ÿ  ò« œÌ\Board\ResistorDivider.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2111.375mil|Location2.X=2237.625mil|Location1.Y=4011.875mil|Location2.Y=4138.125mil|Absolute=True">Hole Size Constraint (3.175mm &gt; 2.54mm) : Pad Designator7-1(55.232mm,103.505mm)  Multi-Layer</acronym></a><br></td>
+</tr>
+</table></a><a href="#top">Back to top</a><br><br></body>
+</html>

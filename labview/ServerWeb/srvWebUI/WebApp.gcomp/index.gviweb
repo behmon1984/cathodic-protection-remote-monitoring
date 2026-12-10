@@ -1,0 +1,414 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Checksum="560194D669F6A040DC5A515B43A6FD3E" Timestamp="1D3CF2006E29D70" xmlns="http://www.ni.com/PlatformFramework">
+	<SourceModelFeatureSet>
+		<ParsableNamespace AssemblyFileVersion="5.2.0.58310" FeatureSetName="LabVIEW Controls" Name="http://www.ni.com/Controls.LabVIEW.Design" OldestCompatibleVersion="5.2.0.49153" Version="5.2.0.49153" />
+		<ParsableNamespace AssemblyFileVersion="5.2.0.58310" FeatureSetName="LabVIEW Virtual Instrument" Name="http://www.ni.com/LabVIEW.VI" OldestCompatibleVersion="5.2.0.9" Version="5.2.0.49152" />
+		<ParsableNamespace AssemblyFileVersion="5.2.0.58310" FeatureSetName="Common language components" Name="http://www.ni.com/MocCommon" OldestCompatibleVersion="5.2.0.0" Version="5.2.0.49152" />
+		<ParsableNamespace AssemblyFileVersion="5.2.0.58310" FeatureSetName="Web Module: WebVI" Name="http://www.ni.com/NationalInstruments.LabVIEW.HtmlVI" OldestCompatibleVersion="5.2.0.0" Version="5.2.0.49152" />
+		<ParsableNamespace AssemblyFileVersion="5.2.0.58310" FeatureSetName="Editor" Name="http://www.ni.com/PanelCommon" OldestCompatibleVersion="5.2.0.1" Version="5.2.0.49152" />
+		<ParsableNamespace AssemblyFileVersion="5.2.0.58310" FeatureSetName="Editor" Name="http://www.ni.com/PlatformFramework" OldestCompatibleVersion="5.2.0.49153" Version="5.2.0.49153" />
+		<ApplicationVersionInfo Build="5.2.0.58310" Name="LabVIEW NXG" Version="2.0.0" />
+	</SourceModelFeatureSet>
+	<VirtualInstrument Id="1" OverridingModelDefinitionType="NationalInstruments.LabVIEW.VI.Modeling.HTMLVirtualInstrument" xmlns="http://www.ni.com/LabVIEW.VI">
+		<Icon Id="2" ListViewIconCrop="0 0 40 40" xmlns="http://www.ni.com/PlatformFramework">
+			<IconPanel Height="[float]40" Id="37" Left="[float]0" MinHeight="[float]0" MinWidth="[float]0" PanelSizeMode="Resize" Top="[float]0" Width="[float]40">
+				<Canvas Id="38" Left="[float]0" Top="[float]0">
+					<Path Data="[PathGeometry]M 39,36 C 39,37.6500015 37.6500015,39 36,39 L 4,39 C 2.3499999,39 1,37.6500015 1,36 L 1,4 C 1,2.3499999 2.3499999,1 4,1 L 36,1 C 37.6500015,1 39,2.3499999 39,4 L 39,36 Z" Fill="[SMSolidColorBrush]#ffffffff" Height="[float]40" Id="39" Left="[float]0" MinHeight="[float]1" MinWidth="[float]1" Top="[float]0" Width="[float]40" />
+					<Path Data="[PathGeometry]M 36,1 C 37.6539993,1 39,2.34599996 39,4 L 39,36 C 39,37.6539993 37.6539993,39 36,39 L 4,39 C 2.34599996,39 1,37.6539993 1,36 L 1,4 C 1,2.34599996 2.34599996,1 4,1 L 36,1 M 36,0 L 4,0 C 1.79999995,0 0,1.79999995 0,4 L 0,36 C 0,38.2000008 1.79999995,40 4,40 L 36,40 C 38.2000008,40 40,38.2000008 40,36 L 40,4 C 40,1.79999995 38.2000008,0 36,0 L 36,0 Z" Fill="[SMSolidColorBrush]#ff727272" Height="[float]40" Id="40" Left="[float]0" MinHeight="[float]1" MinWidth="[float]1" Top="[float]0" Width="[float]40" />
+					<Path Data="[PathGeometry]M 38,36 C 38,37.0999985 37.0999985,38 36,38 L 4,38 C 2.9000001,38 2,37.0999985 2,36 L 2,4 C 2,2.9000001 2.9000001,2 4,2 L 36,2 C 37.0999985,2 38,2.9000001 38,4 L 38,36 Z" Fill="[SMSolidColorBrush]#ffebebeb" Height="[float]40" Id="41" Left="[float]0" MinHeight="[float]1" MinWidth="[float]1" Top="[float]0" Width="[float]40" />
+					<Path Data="[PathGeometry]M 30.1270008,18.5489998 C 31.2910004,19.2229996 31.2910004,20.3260002 30.1270008,21 L 11.1169996,31.7119999 C 9.95300007,32.3860016 9,31.8369999 9,30.4909992 L 9,9.50899982 C 9,8.16399956 9.95300007,7.61399984 11.1169996,8.28800011 L 30.1270008,18.5489998 Z M 21,19 L 17,19 L 17,15 L 15,15 L 15,19 L 11,19 L 11,21 L 15,21 L 15,25 L 17,25 L 17,21 L 21,21 L 21,19 Z" Fill="[SMSolidColorBrush]#b2000000" Height="[float]40" Id="42" Left="[float]0" MinHeight="[float]1" MinWidth="[float]1" Top="[float]0" Width="[float]40" />
+					<Path Data="[PathGeometry]M 38,10 L 38,19 L 35.9080009,19 C 35.7010002,18.4190006 35.1520004,18 34.5,18 C 33.6720009,18 33,18.6720009 33,19.5 C 33,20.3279991 33.6720009,21 34.5,21 C 35.1520004,21 35.7019997,20.5809994 35.9080009,20 L 38,20 L 38,30 L 16.1919994,30 L 30.618,21.8710003 C 31.5,21.3610001 32,20.5979996 32,19.7740002 C 32,18.9500008 31.5,18.1879997 30.6280003,17.6830006 L 16.3929996,10 L 38,10 Z M 2,10 L 2,14 L 4.09200001,14 C 4.29899979,13.4189997 4.84800005,13 5.5,13 C 6.32800007,13 7,13.6719999 7,14.5 C 7,15.3280001 6.32800007,16 5.5,16 C 4.84800005,16 4.29799986,15.5810003 4.09200001,15 L 2,15 L 2,25 L 4.09200001,25 C 4.29899979,24.4190006 4.84800005,24 5.5,24 C 6.32800007,24 7,24.6720009 7,25.5 C 7,26.3279991 6.32800007,27 5.5,27 C 4.84800005,27 4.29799986,26.5809994 4.09200001,26 L 2,26 L 2,30 L 8,30 L 8,10 L 2,10 Z" Fill="[SMSolidColorBrush]#ff62839d" Height="[float]40" Id="43" Left="[float]0" MinHeight="[float]1" MinWidth="[float]1" Top="[float]0" Width="[float]40" />
+				</Canvas>
+			</IconPanel>
+		</Icon>
+		<ConnectorPane Height="40" Id="9" ListViewHeight="40" ListViewWidth="150" Width="40" xmlns="http://www.ni.com/PlatformFramework">
+			<ConnectorPaneTerminal />
+			<ConnectorPaneTerminal Hotspot="0 15" />
+			<ConnectorPaneTerminal Hotspot="0 25" />
+			<ConnectorPaneTerminal Hotspot="0 35" />
+			<ConnectorPaneTerminal Hotspot="15 0" />
+			<ConnectorPaneTerminal Hotspot="25 0" />
+			<ConnectorPaneTerminal Hotspot="40 5" />
+			<ConnectorPaneTerminal Hotspot="40 15" />
+			<ConnectorPaneTerminal Hotspot="40 25" />
+			<ConnectorPaneTerminal Hotspot="40 35" />
+			<ConnectorPaneTerminal Hotspot="15 40" />
+			<ConnectorPaneTerminal Hotspot="25 40" />
+		</ConnectorPane>
+		<DiagramUnplacedItems Id="10" xmlns="http://www.ni.com/MocCommon">
+			<DataAccessor Bounds="0 0 40 15" DataItem="2518" Id="2519" Label="2522">
+				<Terminal DataType="Boolean" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+			</DataAccessor>
+			<NodeLabel AttachedTo="2519" Bounds="45 0 30 15" Id="2522" xmlns="http://www.ni.com/PlatformFramework">
+				<p.Text>LED</p.Text>
+			</NodeLabel>
+		</DiagramUnplacedItems>
+		<FrontPanelUnplacedItems Id="11" Left="[float]0" MinHeight="[float]0" MinWidth="[float]0" PanelSizeMode="Fixed" Top="[float]0">
+			<HtmlCluster BaseName="[string]Cluster" BorderThickness="[SMThickness]1,1,1,1" ClusterType="[Type]Error" Height="[float]312" Id="2056" Label="[UIModel]2063" Left="[float]788" MinHeight="[float]24" MinWidth="[float]24" TabIndex="[int]0" Top="[float]36" Value="{DataItemBinding Id=2055}" Width="[float]232" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<HtmlBooleanLED ContentVisibility="[Visibility]Collapsed" Height="[float]24" Highlight="[SMSolidColorBrush]#ffff0000" Id="2057" IsReadOnly="[bool]True" Label="[UIModel]2058" Left="[float]8" MinHeight="[float]16" MinWidth="[float]16" Shape="[LEDShape]Round" Top="[float]24" Value="{ClusterBinding FieldName=status}" Width="[float]24" />
+				<HtmlLabel Height="[float]16" Id="2058" LabelOwner="[UIModel]2057" Left="[float]8" Text="[string]status" Top="[float]4" Width="[float]38" />
+				<HtmlNumericText Height="[float]24" Id="2059" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Interval="[int]1" Label="[UIModel]2060" Left="[float]64" MinHeight="[float]16" MinWidth="[float]36" RadixBase="[RadixBase]Decimal" RadixVisibility="[SMVisibility]Visible" Top="[float]24" Value="{ClusterBinding FieldName=code}" ValueFormatter="[string]Decimal, Uppercase, Signed" ValueType="[Type]Int32" Width="[float]104" />
+				<HtmlLabel Height="[float]16" Id="2060" LabelOwner="[UIModel]2059" Left="[float]64" Text="[string]code" Top="[float]4" Width="[float]33" />
+				<HtmlStringControl AcceptsReturn="[bool]True" Height="[float]168" Id="2061" IsReadOnly="[bool]True" Label="[UIModel]2062" Left="[float]8" MinHeight="[float]20" MinWidth="[float]20" Text="{ClusterBinding FieldName=source}" Top="[float]72" Width="[float]200" WordWrap="[bool]True" />
+				<HtmlLabel Height="[float]16" Id="2062" LabelOwner="[UIModel]2061" Left="[float]8" Text="[string]source" Top="[float]52" Width="[float]42" />
+				<HtmlLabel Height="[float]16" Id="2063" IsVisualChild="[bool]False" LabelOwner="[UIModel]2056" Left="[float]788" Text="[string]error out" Top="[float]16" Width="[float]54" />
+			</HtmlCluster>
+		</FrontPanelUnplacedItems>
+		<BlockDiagram Id="12">
+			<FlatSequence Bounds="-187 110 915 345" Id="1989">
+				<FlatSequence.Frame Bounds="5 10 260 325" Id="1990">
+					<DataAccessor Bounds="177 60 40 15" DataItem="1980" Id="2513" Label="2514" xmlns="http://www.ni.com/MocCommon">
+						<Terminal DataType="String" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+					</DataAccessor>
+					<NodeLabel AttachedTo="2513" Bounds="222 60 23 14" Id="2514" xmlns="http://www.ni.com/PlatformFramework">
+						<p.Text>سرور</p.Text>
+					</NodeLabel>
+					<Literal Bounds="10 60 140 15" DataType="String" Id="2515" Label="2516" xmlns="http://www.ni.com/MocCommon">
+						<p.Data>localhost:8002</p.Data>
+						<StringBehavior TextDisplayMode="Default" />
+					</Literal>
+					<NodeLabel AttachedTo="2515" Bounds="10 42 30 15" Id="2516" Visible="False" xmlns="http://www.ni.com/PlatformFramework">
+						<p.Text>سرور</p.Text>
+					</NodeLabel>
+					<Wire Id="2517" Joints="N(2515:Out)|(150,65) N(2513:Value)|(180,65)" xmlns="http://www.ni.com/PlatformFramework" />
+				</FlatSequence.Frame>
+				<FlatSequence.Frame Bounds="270 10 640 325" Id="1996">
+					<WhileLoop Bounds="10 10 617 305" DiagramId="17" Id="16">
+						<LoopIteration Bounds="5 275 15 15" Id="18" />
+						<LoopCondition Bounds="580 270 15 15" Id="19" />
+						<Literal Bounds="525 270 25 15" DataType="Boolean" Id="20" Label="21" xmlns="http://www.ni.com/MocCommon">
+							<p.Data>False</p.Data>
+							<BooleanBehavior />
+						</Literal>
+						<NodeLabel AttachedTo="20" Bounds="490 270 30 15" Id="21" Visible="False" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>stop</p.Text>
+						</NodeLabel>
+						<Wire Id="22" Joints="N(20:Out)|(550,275) N(19:Input)|(580,275)" xmlns="http://www.ni.com/PlatformFramework" />
+						<Wait Bounds="555 220 40 40" Id="23" />
+						<Literal Bounds="500 235 45 15" DataType="UInt32" Id="24" Label="25" xmlns="http://www.ni.com/MocCommon">
+							<p.Data>500</p.Data>
+							<NumericBehavior Interpretation="Exact" ValueFormatter="LV:G6" />
+						</Literal>
+						<NodeLabel AttachedTo="24" Bounds="465 235 30 15" Id="25" Visible="False" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>milliseconds to wait</p.Text>
+						</NodeLabel>
+						<Wire Id="26" Joints="N(24:Out)|(545,240) N(23:time to wait)|(555,240)" xmlns="http://www.ni.com/PlatformFramework" />
+						<ConcatenateStrings Bounds="240 60 40 30" Id="45" Terminals="outString=2054, c0t0v=1979, c1t0v=2477, c2t0v=51" VerticalChunkCount="3" />
+						<Literal Bounds="45 90 165 15" DataType="String" Id="49" Label="50" xmlns="http://www.ni.com/MocCommon">
+							<p.Data>/Monitor/MeasuredValues</p.Data>
+							<StringBehavior TextDisplayMode="Default" />
+						</Literal>
+						<NodeLabel AttachedTo="49" Bounds="45 72 30 15" Id="50" Visible="False" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>string {0}</p.Text>
+						</NodeLabel>
+						<Wire Id="51" Joints="N(49:Out)|(210,95) h(15) v(-10) N(45:c2t0v)|(240,85)" xmlns="http://www.ni.com/PlatformFramework" />
+						<Literal Bounds="10 50 65 15" DataType="String" Id="1978" xmlns="http://www.ni.com/MocCommon">
+							<p.Data>http://</p.Data>
+							<StringBehavior TextDisplayMode="Default" />
+						</Literal>
+						<Wire Id="1979" Joints="N(1978:Out)|(75,55) h(150) v(10) N(45:c0t0v)|(240,65)" xmlns="http://www.ni.com/PlatformFramework" />
+						<Wire Id="2054" Joints="N(45:outString)|(280,65) N(2159:L0)|(315,65)" xmlns="http://www.ni.com/PlatformFramework" />
+						<DataAccessor Bounds="412 135 40 15" DataItem="2055" Id="2065" Label="2066" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="Error" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="2065" Bounds="457 135 50 14" Id="2066" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>error out</p.Text>
+						</NodeLabel>
+						<MethodCall Bounds="315 60 40 60" DomainName="WebApp" Id="2159" ResolveFailedHint="&quot;D:\\Projects\\Cathodic Protection\\Program\\ServerWeb\\srvWebUI\\WebApp.gcomp\\allMeasuredValues_Cluster.gviweb&quot;" Target="WebApp:allMeasuredValues_Cluster\.gviweb" xmlns="http://www.ni.com/MocCommon">
+							<p.MethodDeclaration>
+								<MethodDeclaration xmlns="http://www.ni.com/PlatformFramework">
+									<Parameter Id="L0" Desc="url" />
+									<Parameter Id="L5" Desc="error in" />
+									<Parameter Id="R0" Desc="Digital Control" />
+									<Parameter Id="R1" Desc="AC Specs" />
+									<Parameter Id="R2" Desc="DC Specs" />
+									<Parameter Id="R3" Desc="Temperatures" />
+									<Parameter Id="R4" Desc="Test Point" />
+									<Parameter Id="R5" Desc="error out" />
+								</MethodDeclaration>
+							</p.MethodDeclaration>
+							<Terminal DataType="String" Direction="Input" Id="L0" xmlns="http://www.ni.com/PlatformFramework" />
+							<Terminal DataType="Error" Direction="Input" Hotspot="0 55" Id="L5" xmlns="http://www.ni.com/PlatformFramework" />
+							<Terminal DataType="@1ad190e3986d4d20af7c35096bc21457" Direction="Output" Hotspot="40 5" Id="R0" xmlns="http://www.ni.com/PlatformFramework" />
+							<Terminal DataType="@689cbe067bf74c74b1af0a097b1217d8" Direction="Output" Hotspot="40 15" Id="R1" xmlns="http://www.ni.com/PlatformFramework" />
+							<Terminal DataType="@c45b8d8ac3664efeba49f66f1aea6543" Direction="Output" Hotspot="40 25" Id="R2" xmlns="http://www.ni.com/PlatformFramework" />
+							<Terminal DataType="@78acfc3cfd9d4238b2a80527d72893c5" Direction="Output" Hotspot="40 35" Id="R3" xmlns="http://www.ni.com/PlatformFramework" />
+							<Terminal DataType="@f483d01d672945b29edbeb6c20000856" Direction="Output" Hotspot="40 45" Id="R4" xmlns="http://www.ni.com/PlatformFramework" />
+							<Terminal DataType="Error" Direction="Output" Hotspot="40 55" Id="R5" xmlns="http://www.ni.com/PlatformFramework" />
+						</MethodCall>
+						<DataAccessor Bounds="410 40 40 15" DataItem="2166" Id="2177" Label="2178" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="@1ad190e3986d4d20af7c35096bc21457" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="2177" Bounds="455 40 80 14" Id="2178" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>کنترلرهای دیجیتال</p.Text>
+						</NodeLabel>
+						<Wire Id="2179" Joints="N(2159:R0)|(355,65) h(20) v(-20) N(2177:Value)|(413,45)" xmlns="http://www.ni.com/PlatformFramework" />
+						<DataAccessor Bounds="410 55 40 15" DataItem="2180" Id="2195" Label="2196" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="@689cbe067bf74c74b1af0a097b1217d8" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="2195" Bounds="455 55 97 14" Id="2196" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>مشخصات برق اصلی</p.Text>
+						</NodeLabel>
+						<Wire Id="2197" Joints="N(2159:R1)|(355,75) h(25) v(-15) N(2195:Value)|(413,60)" xmlns="http://www.ni.com/PlatformFramework" />
+						<DataAccessor Bounds="410 70 40 15" DataItem="2198" Id="2207" Label="2208" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="@c45b8d8ac3664efeba49f66f1aea6543" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="2207" Bounds="455 70 83 14" Id="2208" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>مشخصات رکتیفایر</p.Text>
+						</NodeLabel>
+						<Wire Id="2209" Joints="N(2159:R2)|(355,85) h(30) v(-10) N(2207:Value)|(413,75)" xmlns="http://www.ni.com/PlatformFramework" />
+						<DataAccessor Bounds="410 85 40 15" DataItem="2210" Id="2217" Label="2218" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="@7d12c04f2dc24751a36b448b6381affb" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="2217" Bounds="455 85 25 14" Id="2218" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>دماها</p.Text>
+						</NodeLabel>
+						<Wire Id="2219" Joints="N(2159:R3)|(355,95) h(35) v(-5) N(2217:Value)|(413,90)" xmlns="http://www.ni.com/PlatformFramework" />
+						<DataAccessor Bounds="410 100 40 15" DataItem="2220" Id="2225" Label="2226" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="@f483d01d672945b29edbeb6c20000856" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="2225" Bounds="455 100 55 14" Id="2226" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>تست پوینت</p.Text>
+						</NodeLabel>
+						<Wire Id="2227" Joints="N(2159:R4)|(355,105) N(2225:Value)|(413,105)" xmlns="http://www.ni.com/PlatformFramework" />
+						<DataAccessor Bounds="40 70 40 15" DataItem="1980" Id="1991" Label="1992" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="String" Direction="Output" Hotspot="40 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="1991" Bounds="12 70 23 14" Id="1992" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>سرور</p.Text>
+						</NodeLabel>
+						<Wire Id="2477" Joints="N(1991:Value)|(80,75) N(45:c1t0v)|(240,75)" xmlns="http://www.ni.com/PlatformFramework" />
+						<DataAccessor Bounds="497 185 40 15" DataItem="2495" Id="2496" Label="2499" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="Boolean" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="2496" Bounds="542 185 52 14" Id="2499" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>errStatus</p.Text>
+						</NodeLabel>
+						<PropertyNode Bounds="367 175 71 50" HasErrorTerminals="False" Id="2508" InstanceDataType="Error" Mode="InstanceProperties" xmlns="http://www.ni.com/MocCommon">
+							<p.TypeDefinitionTargets xmlns="http://www.ni.com/PanelCommon">
+								<TypeDefinitionTarget TargetName="NI:G\ Core:Error:Error\.gtype" />
+							</p.TypeDefinitionTargets>
+							<PropertyItemTerminal DataType="Boolean" Hotspot="71 15" Id="c0t0v" Path="status" PathElementMemberKinds="Field" Usage="Optional" />
+							<PropertyItemTerminal DataType="String" Hotspot="71 30" Id="c1t0v" Path="source" PathElementMemberKinds="Field" Usage="Optional" />
+						</PropertyNode>
+						<Wire Id="2510" Joints="N(2159:R5)|(355,115) h(5) v(25) B(2) N(2065:Value)|(415,140) B(2) v(40) N(2508:instance in)|(367,180)" xmlns="http://www.ni.com/PlatformFramework" />
+						<Wire Id="2511" Joints="N(2508:c0t0v)|(438,190) N(2496:Value)|(500,190)" xmlns="http://www.ni.com/PlatformFramework" />
+						<DataAccessor Bounds="497 200 40 15" DataItem="2490" Id="2491" Label="2494" xmlns="http://www.ni.com/MocCommon">
+							<Terminal DataType="String" Direction="Input" Hotspot="3 5" Id="Value" xmlns="http://www.ni.com/PlatformFramework" />
+						</DataAccessor>
+						<NodeLabel AttachedTo="2491" Bounds="542 200 46 14" Id="2494" xmlns="http://www.ni.com/PlatformFramework">
+							<p.Text>پیغام خطا</p.Text>
+						</NodeLabel>
+						<Wire Id="2512" Joints="N(2508:c1t0v)|(438,205) N(2491:Value)|(500,205)" xmlns="http://www.ni.com/PlatformFramework" />
+					</WhileLoop>
+				</FlatSequence.Frame>
+			</FlatSequence>
+		</BlockDiagram>
+		<HtmlFrontPanel Height="[float]768" Id="15" Left="[float]0" MinHeight="[float]0" MinWidth="[float]0" PanelSizeMode="Fixed" Top="[float]0" Width="[float]1024" xmlns="http://www.ni.com/NationalInstruments.LabVIEW.HtmlVI">
+			<HtmlStringControl AcceptsReturn="[bool]False" BaseName="[string]String" Height="[float]24" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="1981" IsReadOnly="[bool]False" Label="[UIModel]1988" Left="[float]595" MinHeight="[float]24" TabIndex="[int]0" Text="{DataItemBinding Id=1980}" Top="[float]36" VerticalScrollBarVisibility="[ScrollBarVisibility]Auto" Width="[float]185" WordWrap="[bool]False" xmlns="http://www.ni.com/Controls.LabVIEW.Design" />
+			<HtmlLabel Height="[float]16" Id="1988" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]1981" Left="[float]755" Text="[string]سرور" Top="[float]16" Width="[float]31" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<FontSetting FontFamily="Segoe UI" FontSize="9" FontStyle="Bold" Id="2044" xmlns="http://www.ni.com/PlatformFramework" />
+			</HtmlLabel>
+			<HtmlCluster BaseName="[string]Cluster" BorderThickness="[SMThickness]1,1,1,1" ClusterType="[Type]@1ad190e3986d4d20af7c35096bc21457" Height="[float]74" Id="2167" Label="[UIModel]2228" Left="[float]116" TabIndex="[int]1" Top="[float]112" Value="{DataItemBinding Id=2166}" Width="[float]664" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<HtmlBooleanLED BaseName="[string]Square LED" ContentVisibility="[Visibility]Visible" FalseContent="[string]بسته" Height="[float]40" Highlight="[SMSolidColorBrush]#fffca88f" Id="2168" IsReadOnly="[bool]True" Label="[UIModel]2169" Left="[float]548" MinHeight="[float]16" MinWidth="[float]25" Shape="[LEDShape]Square" Top="[float]26" TrueContent="[string]باز" Value="{ClusterBinding FieldName=Door}" Width="[float]100" />
+				<HtmlLabel Height="[float]16" Id="2169" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2168" Left="[float]621" Text="[string]Door" Top="[float]6" Visible="[bool]False" Width="[float]34" />
+				<HtmlBooleanLED BaseName="[string]Square LED" ContentVisibility="[Visibility]Visible" FalseContent="[string]وصل" Height="[float]40" Highlight="[SMSolidColorBrush]#fffca88f" Id="2170" IsReadOnly="[bool]True" Label="[UIModel]2171" Left="[float]371" MinHeight="[float]16" MinWidth="[float]27" Shape="[LEDShape]Square" Top="[float]26" TrueContent="[string]قطع" Value="{ClusterBinding FieldName=MainAC}" Width="[float]100" />
+				<HtmlLabel Height="[float]16" Id="2171" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2170" Left="[float]429" Text="[string]MainAC" Top="[float]6" Visible="[bool]False" Width="[float]48" />
+				<HtmlBooleanLED BaseName="[string]Square LED" ContentVisibility="[Visibility]Visible" FalseContent="[string]وصل" Height="[float]40" Highlight="[SMSolidColorBrush]#fffca88f" Id="2172" IsReadOnly="[bool]True" Label="[UIModel]2173" Left="[float]192" MinHeight="[float]16" MinWidth="[float]27" Shape="[LEDShape]Square" Top="[float]26" TrueContent="[string]قطع" Value="{ClusterBinding FieldName=FuzeAC}" Width="[float]100" />
+				<HtmlLabel Height="[float]16" Id="2173" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2172" Left="[float]252" Text="[string]FuzeAC" Top="[float]6" Visible="[bool]False" Width="[float]46" />
+				<HtmlBooleanLED BaseName="[string]Square LED" ContentVisibility="[Visibility]Visible" FalseContent="[string]وصل" Height="[float]40" Highlight="[SMSolidColorBrush]#fffca88f" Id="2174" IsReadOnly="[bool]True" Label="[UIModel]2175" Left="[float]16" MinHeight="[float]16" MinWidth="[float]27" Shape="[LEDShape]Square" Top="[float]26" TrueContent="[string]قطع" Value="{ClusterBinding FieldName=FuzeDC}" Width="[float]100" />
+				<HtmlLabel Height="[float]16" Id="2175" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2174" Left="[float]75" Text="[string]FuzeDC" Top="[float]6" Visible="[bool]False" Width="[float]47" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2259" Left="[float]595" MinHeight="[float]11" MinWidth="[float]11" Text="[string]درب ترانس" TextWrapping="[TextWrapping]Wrap" Top="[float]4" Width="[float]61" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2260" Left="[float]419" MinHeight="[float]11" MinWidth="[float]11" Text="[string]برق اصلی" TextWrapping="[TextWrapping]Wrap" Top="[float]4" Width="[float]58" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2261" Left="[float]239" MinHeight="[float]11" MinWidth="[float]11" Text="[string]فیوز اصلی" TextWrapping="[TextWrapping]Wrap" Top="[float]4" Width="[float]61" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2262" Left="[float]56" MinHeight="[float]11" MinWidth="[float]11" Text="[string]فیوز رکتیفایر" TextWrapping="[TextWrapping]Wrap" Top="[float]4" Width="[float]68" />
+			</HtmlCluster>
+			<HtmlLabel Height="[float]16" Id="2228" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2167" Left="[float]694" Text="[string]کنترلرهای دیجیتال" Top="[float]92" Width="[float]93" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<FontSetting FontFamily="Segoe UI" FontSize="9" FontStyle="Bold" Id="2229" xmlns="http://www.ni.com/PlatformFramework" />
+			</HtmlLabel>
+			<HtmlCluster BaseName="[string]Cluster" BorderThickness="[SMThickness]1,1,1,1" ClusterType="[Type]@689cbe067bf74c74b1af0a097b1217d8" Height="[float]262" Id="2181" Label="[UIModel]2230" Left="[float]564" TabIndex="[int]2" Top="[float]213" Value="{DataItemBinding Id=2180}" Width="[float]215" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2182" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2183" Left="[float]128" MinHeight="[float]24" Top="[float]32" Value="{ClusterBinding FieldName=Voltage}" ValueFormatter="[string]LV:0.0" Width="[float]72">
+					<FontSetting FontFamily="Segoe UI" FontSize="9" Id="2258" xmlns="http://www.ni.com/PlatformFramework" />
+				</HtmlNumericText>
+				<HtmlLabel Height="[float]16" Id="2183" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2182" Left="[float]159" Text="[string]Voltage" Top="[float]12" Visible="[bool]False" Width="[float]47" />
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2184" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2185" Left="[float]16" MinHeight="[float]24" Top="[float]32" Value="{ClusterBinding FieldName=Current}" ValueFormatter="[string]LV:0.0" Width="[float]72" />
+				<HtmlLabel Height="[float]16" Id="2185" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2184" Left="[float]48" Text="[string]Current" Top="[float]12" Visible="[bool]False" Width="[float]47" />
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2186" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2187" Left="[float]128" MinHeight="[float]24" Top="[float]127" Value="{ClusterBinding FieldName=Active}" ValueFormatter="[string]LV:0.0" Width="[float]72" />
+				<HtmlLabel Height="[float]16" Id="2187" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2186" Left="[float]167" Text="[string]Active" Top="[float]107" Visible="[bool]False" Width="[float]39" />
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2188" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2189" Left="[float]16" MinHeight="[float]24" Top="[float]127" Value="{ClusterBinding FieldName=Apparent}" ValueFormatter="[string]LV:0.0" Width="[float]72" />
+				<HtmlLabel Height="[float]16" Id="2189" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2188" Left="[float]38" Text="[string]Apparent" Top="[float]107" Visible="[bool]False" Width="[float]56" />
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2190" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2191" Left="[float]128" MinHeight="[float]24" Top="[float]222" Value="{ClusterBinding FieldName=Reactive}" ValueFormatter="[string]LV:0.0" Width="[float]72" />
+				<HtmlLabel Height="[float]16" Id="2191" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2190" Left="[float]156" Text="[string]Reactive" Top="[float]202" Visible="[bool]False" Width="[float]51" />
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2192" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2193" Left="[float]16" MinHeight="[float]24" Top="[float]222" Value="{ClusterBinding FieldName=Frequency}" ValueFormatter="[string]LV:0.0" Width="[float]72" />
+				<HtmlLabel Height="[float]16" Id="2193" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2192" Left="[float]33" Text="[string]Frequency" Top="[float]202" Visible="[bool]False" Width="[float]62" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2263" Left="[float]176" MinHeight="[float]11" MinWidth="[float]11" Text="[string]ولتاژ" TextWrapping="[TextWrapping]Wrap" Top="[float]10" Width="[float]30" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2264" Left="[float]59" MinHeight="[float]11" MinWidth="[float]11" Text="[string]جریان" TextWrapping="[TextWrapping]Wrap" Top="[float]10" Width="[float]36" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2265" Left="[float]151" MinHeight="[float]11" MinWidth="[float]11" Text="[string]توان اکتیو" TextWrapping="[TextWrapping]Wrap" Top="[float]105" Width="[float]55" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2267" Left="[float]29" MinHeight="[float]11" MinWidth="[float]11" Text="[string]توان ظاهری" TextWrapping="[TextWrapping]Wrap" Top="[float]105" Width="[float]66" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2266" Left="[float]147" MinHeight="[float]11" MinWidth="[float]11" Text="[string]توان راکتیو" TextWrapping="[TextWrapping]Wrap" Top="[float]201" Width="[float]59" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2268" Left="[float]49" MinHeight="[float]11" MinWidth="[float]11" Text="[string]فرکانس" TextWrapping="[TextWrapping]Wrap" Top="[float]201" Width="[float]45" />
+			</HtmlCluster>
+			<HtmlLabel Height="[float]16" Id="2230" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2181" Left="[float]675" Text="[string]مشخصات برق اصلی" Top="[float]193" Width="[float]111" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<FontSetting FontFamily="Segoe UI" FontSize="9" FontStyle="Bold" Id="2231" xmlns="http://www.ni.com/PlatformFramework" />
+			</HtmlLabel>
+			<HtmlCluster BaseName="[string]Cluster" BorderThickness="[SMThickness]1,1,1,1" ClusterType="[Type]@c45b8d8ac3664efeba49f66f1aea6543" Height="[float]260" Id="2199" Label="[UIModel]2232" Left="[float]436" TabIndex="[int]3" Top="[float]214" Value="{DataItemBinding Id=2198}" Width="[float]108" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2200" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2201" Left="[float]20" MinHeight="[float]24" Top="[float]24" Value="{ClusterBinding FieldName=Voltage}" ValueFormatter="[string]LV:0.00" Width="[float]72" />
+				<HtmlLabel Height="[float]16" Id="2201" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2200" Left="[float]51" Text="[string]Voltage" Top="[float]4" Visible="[bool]False" Width="[float]47" />
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2202" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2203" Left="[float]20" MinHeight="[float]24" Top="[float]126" Value="{ClusterBinding FieldName=Current}" ValueFormatter="[string]LV:0.00" Width="[float]72" />
+				<HtmlLabel Height="[float]16" Id="2203" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2202" Left="[float]52" Text="[string]Current" Top="[float]106" Visible="[bool]False" Width="[float]47" />
+				<HtmlNumericText BaseName="[string]Numeric" Height="[float]24" Id="2204" InteractionMode="[NumericTextBoxInteractionModes]ReadOnly" Label="[UIModel]2205" Left="[float]20" MinHeight="[float]24" Top="[float]221" Value="{ClusterBinding FieldName=Ripple}" ValueFormatter="[string]LV:0.00" Width="[float]72" />
+				<HtmlLabel Height="[float]16" Id="2205" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2204" Left="[float]58" Text="[string]Ripple" Top="[float]201" Visible="[bool]False" Width="[float]40" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2269" Left="[float]70" MinHeight="[float]11" MinWidth="[float]11" Text="[string]ولتاژ" TextWrapping="[TextWrapping]Wrap" Top="[float]3" Width="[float]30" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2270" Left="[float]64" MinHeight="[float]11" MinWidth="[float]11" Text="[string]جریان" TextWrapping="[TextWrapping]Wrap" Top="[float]104" Width="[float]36" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2271" Left="[float]70" MinHeight="[float]11" MinWidth="[float]11" Text="[string]ریپل" TextWrapping="[TextWrapping]Wrap" Top="[float]199" Width="[float]30" />
+			</HtmlCluster>
+			<HtmlLabel Height="[float]16" Id="2232" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2199" Left="[float]454" Text="[string]مشخصات رکتیفایر" Top="[float]194" Width="[float]97" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<FontSetting FontFamily="Segoe UI" FontSize="9" FontStyle="Bold" Id="2233" xmlns="http://www.ni.com/PlatformFramework" />
+			</HtmlLabel>
+			<HtmlCluster BaseName="[string]Cluster" BorderThickness="[SMThickness]1,1,1,1" ClusterType="[Type]@f483d01d672945b29edbeb6c20000856" Height="[float]260" Id="2221" Label="[UIModel]2234" Left="[float]116" TabIndex="[int]4" Top="[float]214" Value="{DataItemBinding Id=2220}" Width="[float]298" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<HtmlGauge AnalogDisplayType="[AnalogDisplayType]Needle" BaseName="[string]Gauge" DigitalDisplayVisible="[bool]True" Height="[float]232" Id="2243" InteractionMode="[NumericPointerInteractionModes]EditRange" Interval="[double]0.05000000074505806" IsTabStop="[bool]True" Label="[UIModel]2244" LabelPresenter="[string]LV:0.00" Left="[float]34" Maximum="[double]5" MinHeight="[float]125" MinWidth="[float]125" Minimum="[double]-5" TabIndex="[int]0" Top="[float]20" Value="{ClusterBinding FieldName=Voltage}" ValueType="[Type]Double" Width="[float]232" />
+				<HtmlLabel Height="[float]16" Id="2244" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2243" Left="[float]225" Text="[string]Voltage" Top="[float]0" Visible="[bool]False" Width="[float]47" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2272" Left="[float]245" MinHeight="[float]11" MinWidth="[float]11" Text="[string]ولتاژ" TextWrapping="[TextWrapping]Wrap" Top="[float]5" Width="[float]30" />
+			</HtmlCluster>
+			<HtmlLabel Height="[float]16" Id="2234" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2221" Left="[float]355" Text="[string]تست پوینت" Top="[float]194" Width="[float]66" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<FontSetting FontFamily="Segoe UI" FontSize="9" FontStyle="Bold" Id="2235" xmlns="http://www.ni.com/PlatformFramework" />
+			</HtmlLabel>
+			<HtmlCluster BaseName="[string]Cluster" BorderThickness="[SMThickness]1,1,1,1" ClusterType="[Type]@7d12c04f2dc24751a36b448b6381affb" Height="[float]212" Id="2211" Label="[UIModel]2246" Left="[float]116" TabIndex="[int]5" Top="[float]500" Value="{DataItemBinding Id=2210}" Width="[float]663" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<HtmlGauge AnalogDisplayType="[AnalogDisplayType]Fill" BaseName="[string]Gauge" DigitalDisplayVisible="[bool]True" Height="[float]172" Id="2249" InteractionMode="[NumericPointerInteractionModes]EditRange" Interval="[double]0.5" IsTabStop="[bool]True" Label="[UIModel]2250" LabelPresenter="[string]LV:0.0" Left="[float]464" Maximum="[double]60" MinHeight="[float]125" MinWidth="[float]125" Minimum="[double]-20" TabIndex="[int]1" Top="[float]32" Value="{ClusterBinding FieldName=Env}" Width="[float]172" />
+				<HtmlLabel Height="[float]16" Id="2250" LabelAlignment="[PartAlignment]TopCenter" LabelOwner="[UIModel]2249" Left="[float]541" Text="[string]Env" Top="[float]12" Visible="[bool]False" Width="[float]26" />
+				<HtmlGauge AnalogDisplayType="[AnalogDisplayType]Fill" BaseName="[string]Gauge" DigitalDisplayVisible="[bool]True" Height="[float]172" Id="2255" InteractionMode="[NumericPointerInteractionModes]EditRange" Interval="[double]0.5" IsTabStop="[bool]True" Label="[UIModel]2256" LabelPresenter="[string]LV:0.0" Left="[float]48" Maximum="[double]60" MinHeight="[float]125" MinWidth="[float]125" Minimum="[double]-20" TabIndex="[int]0" Top="[float]32" Value="{ClusterBinding FieldName=Oil}" Width="[float]172" />
+				<HtmlLabel Height="[float]16" Id="2256" LabelAlignment="[PartAlignment]TopCenter" LabelOwner="[UIModel]2255" Left="[float]127" Text="[string]Oil" Top="[float]12" Visible="[bool]False" Width="[float]22" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2273" Left="[float]525" MinHeight="[float]11" MinWidth="[float]11" Text="[string]دمای محیط" TextWrapping="[TextWrapping]Wrap" Top="[float]12" Width="[float]64" />
+				<HtmlText BaseName="[string]Text" Height="[float]16" Id="2274" Left="[float]106" MinHeight="[float]11" MinWidth="[float]11" Text="[string]دمای روغن" TextWrapping="[TextWrapping]Wrap" Top="[float]12" Width="[float]61" />
+			</HtmlCluster>
+			<HtmlLabel Height="[float]16" Id="2246" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2211" Left="[float]751" Text="[string]دماها" Top="[float]480" Width="[float]34" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<FontSetting FontFamily="Segoe UI" FontSize="9" FontStyle="Bold" Id="2252" xmlns="http://www.ni.com/PlatformFramework" />
+			</HtmlLabel>
+			<HtmlStringControl AcceptsReturn="[bool]True" BaseName="[string]String" Height="[float]56" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="2492" IsReadOnly="[bool]True" Label="[UIModel]2493" Left="[float]116" MinHeight="[float]20" MinWidth="[float]20" TabIndex="[int]6" Text="{DataItemBinding Id=2490}" Top="[float]36" VerticalScrollBarVisibility="[ScrollBarVisibility]Auto" Width="[float]428" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<FontSetting FontFamily="Segoe UI" FontSize="9" Id="2500" xmlns="http://www.ni.com/PlatformFramework" />
+			</HtmlStringControl>
+			<HtmlLabel Height="[float]16" Id="2493" LabelAlignment="[PartAlignment]TopRight" LabelOwner="[UIModel]2492" Left="[float]495" Text="[string]پیغام خطا" Top="[float]16" Width="[float]56" xmlns="http://www.ni.com/Controls.LabVIEW.Design">
+				<FontSetting FontFamily="Segoe UI" FontSize="9" FontStyle="Bold" Id="2501" xmlns="http://www.ni.com/PlatformFramework" />
+			</HtmlLabel>
+			<HtmlBooleanLED BaseName="[string]LED" FalseContent="[string]Off" Height="[float]24" Highlight="[SMSolidColorBrush]#ffee1c25" Id="2497" IsReadOnly="[bool]True" Label="[UIModel]2498" Left="[float]564" MinHeight="[float]16" MinWidth="[float]16" Shape="[LEDShape]Round" TabIndex="[int]7" Top="[float]36" TrueContent="[string]On" Value="{DataItemBinding Id=2495}" Width="[float]24" xmlns="http://www.ni.com/Controls.LabVIEW.Design" />
+			<HtmlLabel Height="[float]16" Id="2498" LabelOwner="[UIModel]2497" Left="[float]564" Text="[string]errStatus" Top="[float]16" Visible="[bool]False" Width="[float]54" xmlns="http://www.ni.com/Controls.LabVIEW.Design" />
+			<HtmlBooleanLED BaseName="[string]LED" FalseContent="[string]Off" Height="[float]24" Id="2520" IsReadOnly="[bool]True" Label="[UIModel]2521" Left="[float]564" MinHeight="[float]16" MinWidth="[float]16" Shape="[LEDShape]Square" TabIndex="[int]8" Top="[float]68" TrueContent="[string]On" Value="{DataItemBinding Id=2518}" Width="[float]24" xmlns="http://www.ni.com/Controls.LabVIEW.Design" />
+			<HtmlLabel Height="[float]16" Id="2521" LabelAlignment="[PartAlignment]RightCenter" LabelOwner="[UIModel]2520" Left="[float]596" Text="[string]LED" Top="[float]72" Width="[float]27" xmlns="http://www.ni.com/Controls.LabVIEW.Design" />
+		</HtmlFrontPanel>
+		<DataItem AdaptToDiagramType="True" DataType="String" Id="1980" Name="سرور" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>""</p.DefaultValue>
+		</DataItem>
+		<DataItem DataType="Error" Id="2055" Name="error out" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>
+				<Cluster>
+					<Field1>False</Field1>
+					<Field2>0</Field2>
+					<Field3>""</Field3>
+				</Cluster>
+			</p.DefaultValue>
+			<p.TypeDefinitionTargets xmlns="http://www.ni.com/PanelCommon">
+				<TypeDefinitionTarget TargetName="NI:G\ Core:Error:Error\.gtype" />
+			</p.TypeDefinitionTargets>
+		</DataItem>
+		<DataItem AdaptToDiagramType="True" DataType="@1ad190e3986d4d20af7c35096bc21457" Id="2166" Name="کنترلرهای دیجیتال" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>False_False_False_False_</p.DefaultValue>
+		</DataItem>
+		<DataItem AdaptToDiagramType="True" DataType="@689cbe067bf74c74b1af0a097b1217d8" Id="2180" Name="مشخصات برق اصلی" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>0x0_0x0_0x0_0x0_0x0_0x0_</p.DefaultValue>
+		</DataItem>
+		<DataItem AdaptToDiagramType="True" DataType="@c45b8d8ac3664efeba49f66f1aea6543" Id="2198" Name="مشخصات رکتیفایر" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>0x0_0x0_0x0_</p.DefaultValue>
+		</DataItem>
+		<DataItem AdaptToDiagramType="True" DataType="@7d12c04f2dc24751a36b448b6381affb" Id="2210" Name="دماها" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>0x0_0x0_</p.DefaultValue>
+		</DataItem>
+		<DataItem DataType="@f483d01d672945b29edbeb6c20000856" Id="2220" Name="تست پوینت" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>0x0_</p.DefaultValue>
+		</DataItem>
+		<DataItem AdaptToDiagramType="True" DataType="String" Id="2490" Name="پیغام خطا" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>""</p.DefaultValue>
+		</DataItem>
+		<DataItem AdaptToDiagramType="True" DataType="Boolean" Id="2495" Name="errStatus" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>False</p.DefaultValue>
+		</DataItem>
+		<DataItem AdaptToDiagramType="True" DataType="Boolean" Id="2518" Name="LED" xmlns="http://www.ni.com/MocCommon">
+			<p.DefaultValue>False</p.DefaultValue>
+		</DataItem>
+	</VirtualInstrument>
+	<DataTypeReferenceTable xmlns="http://www.ni.com/PlatformFramework">
+		<p.TypeReference TypeId="1ad190e3986d4d20af7c35096bc21457">
+			<Composite Id="1" Name="" Cluster="" GenericTypeDefinition="Void" BaseType="Void">
+				<Members>
+					<Field FieldAccessPolicy="ReadWrite" Name="Door" DataType="Boolean" />
+					<Field FieldAccessPolicy="ReadWrite" Name="MainAC" DataType="Boolean" />
+					<Field FieldAccessPolicy="ReadWrite" Name="FuzeAC" DataType="Boolean" />
+					<Field FieldAccessPolicy="ReadWrite" Name="FuzeDC" DataType="Boolean" />
+				</Members>
+			</Composite>
+		</p.TypeReference>
+		<p.TypeReference TypeId="689cbe067bf74c74b1af0a097b1217d8">
+			<Composite Id="1" Name="" Cluster="" GenericTypeDefinition="Void" BaseType="Void">
+				<Members>
+					<Field FieldAccessPolicy="ReadWrite" Name="Voltage" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Current" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Active" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Apparent" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Reactive" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Frequency" DataType="Double" />
+				</Members>
+			</Composite>
+		</p.TypeReference>
+		<p.TypeReference TypeId="c45b8d8ac3664efeba49f66f1aea6543">
+			<Composite Id="1" Name="" Cluster="" GenericTypeDefinition="Void" BaseType="Void">
+				<Members>
+					<Field FieldAccessPolicy="ReadWrite" Name="Voltage" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Current" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Ripple" DataType="Double" />
+				</Members>
+			</Composite>
+		</p.TypeReference>
+		<p.TypeReference TypeId="78acfc3cfd9d4238b2a80527d72893c5">
+			<Composite Id="1" Name="" Cluster="" GenericTypeDefinition="Void" BaseType="Void">
+				<Members>
+					<Field FieldAccessPolicy="ReadWrite" Name="Env Temp" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Oil Temp" DataType="Double" />
+				</Members>
+			</Composite>
+		</p.TypeReference>
+		<p.TypeReference TypeId="f483d01d672945b29edbeb6c20000856">
+			<Composite Id="1" Name="" Cluster="" GenericTypeDefinition="Void" BaseType="Void">
+				<Members>
+					<Field FieldAccessPolicy="ReadWrite" Name="Voltage" DataType="Double" />
+				</Members>
+			</Composite>
+		</p.TypeReference>
+		<p.TypeReference TypeId="7d12c04f2dc24751a36b448b6381affb">
+			<Composite Id="1" Name="" Cluster="" GenericTypeDefinition="Void" BaseType="Void">
+				<Members>
+					<Field FieldAccessPolicy="ReadWrite" Name="Env" DataType="Double" />
+					<Field FieldAccessPolicy="ReadWrite" Name="Oil" DataType="Double" />
+				</Members>
+			</Composite>
+		</p.TypeReference>
+	</DataTypeReferenceTable>
+	<IconTable xmlns="http://www.ni.com/PlatformFramework">
+		<p.IconModel Target="WebApp:allMeasuredValues_Cluster\.gviweb">
+			<MergeScript>
+				<MergeItem Path="." IsPrimary="True">
+					<Icon ListViewIconCrop="0 0 40 60">
+						<IconPanel Height="[float]60" Left="[float]0" MinHeight="[float]0" MinWidth="[float]0" PanelSizeMode="Resize" Top="[float]0" Width="[float]40">
+							<IconTemplate ClipMargin="[SMThickness]3,3,3,3" Height="[float]60" Left="[float]0" TemplateName="[string]Gray" Top="[float]0" Width="[float]40">
+								<Rectangle Fill="[SMSolidColorBrush]#ff727272" IsHitTestVisible="[bool]False" Left="[float]0" MinHeight="[float]1" MinWidth="[float]1" RadiusX="[float]4" RadiusY="[float]4" Top="[float]0" />
+								<Rectangle Fill="[SMSolidColorBrush]#ffe5e5e5" IsHitTestVisible="[bool]False" Left="[float]0" Margin="[SMThickness]1,1,1,1" MinHeight="[float]1" MinWidth="[float]1" RadiusX="[float]2.5" RadiusY="[float]2.5" Stroke="[SMSolidColorBrush]#fff2f2f2" Top="[float]0" />
+								<FileNameText Attached="[bool]True" Height="[float]56" Left="[float]0" Margin="[SMThickness]2,2,2,2" SizeMode="[TextModelSizeMode]AutoFont" Text="[string]allMeasuredValues_Cluster" TextAlignment="[TextAlignment]Center" TextWrapping="[TextWrapping]Wrap" Top="[float]0" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]36">
+									<FontSetting FontFamily="Verdana" FontSize="6" />
+								</FileNameText>
+							</IconTemplate>
+							<IconTemplate Height="[float]60" IsHitTestVisible="[bool]False" Left="[float]0" TemplateName="[string][Comp]WebApp.gcomp" Top="[float]0" Width="[float]40" />
+						</IconPanel>
+					</Icon>
+				</MergeItem>
+			</MergeScript>
+		</p.IconModel>
+	</IconTable>
+</SourceFile>
